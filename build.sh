@@ -1,17 +1,31 @@
 #!/bin/bash
 
-APP_NAME="tututodo"
-BUILD_DIR="build"
-APP_DIR="$BUILD_DIR/$APP_NAME.app"
-CONTENTS_DIR="$APP_DIR/Contents"
-MACOS_DIR="$CONTENTS_DIR/MacOS"
+# Create app directory structure
+mkdir -p tututodo.app/Contents/MacOS
 
-mkdir -p "$MACOS_DIR"
+# Compile Swift code into app binary
+swiftc main.swift -o tututodo.app/Contents/MacOS/tututodo -framework AppKit -framework Foundation
 
-echo "Compiling $APP_NAME..."
-swiftc main.swift -o "$MACOS_DIR/$APP_NAME" -framework AppKit -framework Foundation
+# Create Info.plist for macOS app bundle
+cat << 'EOF' > tututodo.app/Contents/Info.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>tututodo</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.user.tututodo</string>
+    <key>CFBundleName</key>
+    <string>tututodo</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSUIElement</key>
+    <true/>
+</dict>
+</plist>
+EOF
 
-chmod +x "$MACOS_DIR/$APP_NAME"
-
-echo "Done! Built $APP_DIR"
-open "$APP_DIR"
+chmod +x tututodo.app/Contents/MacOS/tututodo
+echo "Built tututodo.app successfully!"
+open tututodo.app
