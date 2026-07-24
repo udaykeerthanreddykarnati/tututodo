@@ -516,16 +516,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         window.hasShadow = true
         window.contentView = WidgetView(frame: rect)
         window.makeKeyAndOrderFront(nil)
-
-        let si = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        si.button?.title = "☑"
-        let menu = NSMenu()
-        menu.addItem(NSMenuItem(title: "Show", action: #selector(show), keyEquivalent: ""))
-        menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
-        for item in menu.items { item.target = self }
-        si.menu = menu
-        objc_setAssociatedObject(self, "si", si, .OBJC_ASSOCIATION_RETAIN)
     }
 
     @objc func show() { window.makeKeyAndOrderFront(nil) }
