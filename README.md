@@ -13,9 +13,14 @@ A minimal macOS desktop widget for quick to-dos.
 - **Lightweight**: Native Swift & AppKit, zero dependencies
 - **Persistent**: Saves tasks automatically (`reminders.json`)
 
-## Build & Run
+## Quick Start
 
 ```bash
+# Clone repository
+git clone https://github.com/udaykeerthanreddykarnati/tututodo.git
+cd tututodo
+
+# Build & run
 chmod +x build.sh
 ./build.sh
 ```
